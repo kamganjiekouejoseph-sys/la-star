@@ -1,0 +1,68 @@
+import requests
+import json
+from datetime import datetime
+
+# EMCD API Key and endpoint
+API_KEY = "3155d3f9-dd44-4fb7-85fd-a2a9ca86fe86"
+API_URL = "https://miningapi.emcd.io/v1/user/stats"
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}"
+}
+
+def fetch_emcd_stats():
+    response = requests.get(API_URL, headers=headers)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        print(f"Failed to fetch stats: {response.status_code}")
+        return None
+
+def save_stats_to_file(stats, folder="config"):
+    now = datetime.utcnow().strftime("%Y-%m-%d_%H-%M-%S")
+    filename = f"{folder}/emcd_stats_{now}.json"
+    with open(filename, "w") as f:
+        json.dump(stats, f, indent=4)
+    print(f"Saved stats to {filename}")
+
+def main():
+    stats = fetch_emcd_stats()
+    if stats:
+        save_stats_to_file(stats)
+
+if __name__ == "__main__":
+    main()
+import requests
+import json
+from datetime import datetime
+
+# EMCD API Key and endpoint
+API_KEY = "3155d3f9-dd44-4fb7-85fd-a2a9ca86fe86"
+API_URL = "https://miningapi.emcd.io/v1/user/stats"
+
+headers = {
+    "Authorization": f"Bearer {API_KEY}"
+}
+
+def fetch_emcd_stats():
+    response = requests.get(API_URL, headers=headers)
+    if response.status_code == 200:
+        return response.json()
+    else:
+        print(f"Failed to fetch stats: {response.status_code}")
+        return None
+
+def save_stats_to_file(stats, folder="config"):
+    now = datetime.utcnow().strftime("%Y-%m-%d_%H-%M-%S")
+    filename = f"{folder}/emcd_stats_{now}.json"
+    with open(filename, "w") as f:
+        json.dump(stats, f, indent=4)
+    print(f"Saved stats to {filename}")
+
+def main():
+    stats = fetch_emcd_stats()
+    if stats:
+        save_stats_to_file(stats)
+
+if __name__ == "__main__":
+    main()
